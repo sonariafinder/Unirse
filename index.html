@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unirse al servidor</title>
+<style>
+  body{font-family:system-ui,sans-serif;text-align:center;padding:3rem 1rem;background:#111;color:#eee}
+  a{display:inline-block;padding:1rem 2rem;background:#3b82f6;color:#fff;border-radius:8px;text-decoration:none;font-size:1.2rem}
+</style>
+</head>
+<body>
+<p id="msg">Abriendo Roblox...</p>
+<a id="btn" hidden>Unirse al servidor</a>
+<script>
+const p = new URLSearchParams(location.search);
+const place = p.get("placeId") || "";
+const server = p.get("gameInstanceId") || "";
+
+if (/^\d+$/.test(place) && /^[0-9a-f-]{36}$/i.test(server)) {
+  const datos = "placeId=" + place + "&gameInstanceId=" + server;
+  const esMovil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const destino = esMovil
+    ? "https://www.roblox.com/games/start?" + datos
+    : "roblox://experiences/start?" + datos;
+  const btn = document.getElementById("btn");
+  btn.href = destino;
+  btn.hidden = false;
+  location.href = destino;
+} else {
+  document.getElementById("msg").textContent = "Este link no es válido.";
+}
+</script>
+</body>
+</html>
