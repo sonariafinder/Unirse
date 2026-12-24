@@ -8,6 +8,7 @@
   body{font-family:system-ui,sans-serif;text-align:center;padding:3rem 1rem;background:#111;color:#eee}
   a{display:inline-block;padding:1rem 2rem;background:#3b82f6;color:#fff;border-radius:8px;text-decoration:none;font-size:1.2rem}
   #alt{background:#444;font-size:1rem;margin-top:1rem}
+  [hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -41,7 +42,12 @@ if (/^\d+$/.test(place) && /^[0-9a-f-]{36}$/i.test(server)) {
   const btn = document.getElementById("btn");
   btn.href = destino;
   btn.hidden = false;
-  location.href = destino;
+  if (esMovil) {
+    // En celular no se abre solo: así alcanzan a ver los dos botones
+    document.getElementById("msg").textContent = "Toca para entrar / Tap to join";
+  } else {
+    location.href = destino;
+  }
 } else {
   document.getElementById("msg").textContent = t.error;
 }
